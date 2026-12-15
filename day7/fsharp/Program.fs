@@ -108,6 +108,27 @@ Bitwise XOR ^^^
 Left Shift  <<<
 Right Shift >>>
 
+
+> dotnet publish -c Release -r linux-x64
+
+  Determining projects to restore...
+  Restored /home/terry/code/advent-of-code-2015/day7/fsharp/fsharp.fsproj (in 12.38 sec).
+  fsharp -> /home/terry/code/advent-of-code-2015/day7/fsharp/bin/Release/net10.0/linux-x64/fsharp.dll
+  Generating native code
+/home/terry/.nuget/packages/fsharp.core/10.0.114/lib/netstandard2.1/FSharp.Core.dll : warning IL3053: Assembly 'FSharp.Core' produced AOT analysis warnings. [/home/terry/code/advent-of-code-2015/day7/fsharp/fsharp.fsproj]
+/home/terry/.nuget/packages/fsharp.core/10.0.114/lib/netstandard2.1/FSharp.Core.dll : warning IL2104: Assembly 'FSharp.Core' produced trim warnings. For more information see https://aka.ms/il2104 [/home/terry/code/advent-of-code-2015/day7/fsharp/fsharp.fsproj]
+  fsharp -> /home/terry/code/advent-of-code-2015/day7/fsharp/bin/Release/net10.0/linux-x64/publish/
+
+> time ./bin/Release/net10.0/linux-x64/publish/fsharp
+ part2 evaluates to 2797
+
+real	0m0.009s
+user	0m0.002s
+sys	0m0.007s
+
+? i this actually doing anything , it seems rather fast for just this ?
+
+
 *)
 
 
