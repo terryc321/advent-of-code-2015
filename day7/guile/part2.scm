@@ -1333,8 +1333,20 @@
       (when (> (foo 0) 0)
 	(loop)))))
 
+
 ;; answer in store
 ;; index of wire a ?
+(define (sym-index str)
+  (let ((sym (string->symbol str)))
+    (letrec ((foo (lambda (i xs)
+                    (cond 
+                     ((null? xs) #f)
+                     (#t (let ((x (car xs)))
+                           (cond
+                            ((equal? x sym) i)
+                            (#t (foo (+ i 1) (cdr xs))))))))))
+      (foo 0 symbols))))
+
 
 (define (solve)
   (set! store (make-array #f (length symbols)))
@@ -1343,6 +1355,8 @@
   (format #t "~a ~%" (bin->dec (array-ref store (sym-index "a"))))
   )
 
+
+(solve)
 
   
 #|
@@ -1368,6 +1382,17 @@ scheme@(#{ g26293}#) [36]> (solve)
 
 $218 = #t
 
+
+> guile -s part2.scm 
+
+(0 0 0 0 1 0 1 0 1 1 1 0 1 1 0 1)
+2797
+
+real    0m0.049s
+user    0m0.096s
+sys     0m0.021s
+
+thats about 20 times faster than dotnet code 
 
 
 |#
