@@ -184,7 +184,7 @@ let toggle2 (x:int) (y:int) : unit =
 
 
 
-exception BadCommandException2 
+exception BadCommand2Exception 
 
 let myrun2 () = 
     for cmd in textItems2 do 
@@ -201,7 +201,7 @@ let myrun2 () =
             do 
                 //printfn $"toggling {c1} to {c2}"
                 act2 c1 c2 toggle2
-        | _ -> raise (BadCommandException2)
+        | _ -> raise (BadCommand2Exception)
 
 let _ = reset2 ()
 let _ = myrun2 ()
