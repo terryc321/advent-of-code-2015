@@ -9,8 +9,8 @@ let inputPath = Path.Combine(__SOURCE_DIRECTORY__, "..", "input.txt")
 // "aaa\"aaa" is 10 characters of code, but the string itself contains six "a" characters and a single, escaped quote character, for a total of 7 characters in the string data.
 // "\x27" is 6 characters of code, but the string itself contains just one - an apostrophe ('), escaped using hexadecimal notation.
 
-//let text = File.ReadLines(inputPath) |> Seq.toArray
-let text : string array = [| "\"\"" ; "\"abc\"" ; "\"aaa\\\"aaa\"" ; "\"\\x27\""|]
+let text = File.ReadLines(inputPath) |> Seq.toArray
+//let text : string array = [| "\"\"" ; "\"abc\"" ; "\"aaa\\\"aaa\"" ; "\"\\x27\""|]
 
 
 // this is a comment
@@ -48,16 +48,16 @@ let countEncoded (s:string) : int =
             i <- i + 1 
     c
 
-let part1 () = 
+let fish () = 
     let mutable totC = 0
     let mutable totE = 0
     for s in text do 
-        totC <- totC + s.Length - 2
-        totE <- totE + (countEncoded s)
-        printf $" totals : count({totC})  encoded({totE})\n"
+        totC <- totC + s.Length 
+        totE <- totE + (countEncoded s) - 2
+        printf $" {s} : count({totC})  encoded({totE})\n"
+    totC - totE 
 
-
-let _ = part1 ()
+let part1 = fish ()
 
 //  totals : count(6310)  encoded(5577)
 //  we get a difference of 733  ???what???
