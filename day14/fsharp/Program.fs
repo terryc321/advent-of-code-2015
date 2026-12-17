@@ -106,46 +106,117 @@ let sim2 name speed count delay limit =
                t <- t + count + delay 
                printf $"{name} has ran {dist} in time {t}\n" 
     dist 
-*)
+
+
+here is another failed functional version 
 
 let sim2 name speed count delay limit = 
    let rec foo t ct dist = 
+       printfn $" foo {t} {ct} {dist} "
        if t = limit then dist 
        else if ct > 0 then ( let dist2 = dist + speed 
                              let t2 = t + 1 
                              let ct2 = ct - 1 
                              foo t2 ct2 dist2 ) 
-            else foo2 t delay dist 
+            else foo2 (t + 1) (delay - 1) dist 
    and foo2 t ct dist =
+       printfn $" foo2 {t} {ct} {dist} "
        if t = limit then dist 
-       else if ct > 0 then ( let dist2 = dist 
-                             let t2 = t + 2 
+       else if ct > 0 then ( let t2 = t + 1
                              let ct2 = ct - 1 
-                             foo2 t2 ct2 dist2 )
-            else foo (t + 1) count dist    
-   foo 0 count 0
+                             foo2 t2 ct2 dist )
+            else foo (t + 1) (count - 1) (dist + speed)
+   foo 0 (count - 1) 0
 
 // huh - fsi completely ignoring print length ?
 //fsi.PrintLength <- 1000
 
-let vdist lim = sim2 "vixen" 19 7 124 lim 
+//let vdist lim = sim2 "vixen" 19 7 124 lim 
+let vdist lim = sim2 "vixen" 10 1 1 lim 
 
-let vmap = List.map vdist [1 .. 10]
-
+let vmap = List.map (fun x -> vdist x ) [1 .. 10 ]
 
 let v1 () = 
   let xs = [1 .. 2503] 
   let mp = List.map (fun x -> sim2 "vixen" 19 7 124 x) xs 
   printfn "%A" mp 
   ()
+*)
 
 
 
 (*
+// some syntax problems 
 let c = 3 
 match c with 
  | c > 2 -> "yes" 
  | _ -> "no"     
 *)        
+
+type Deer = Run | Sleep
+
+let stateP (d:Deer) = 
+  match d with 
+  | Run -> "run"
+  | Sleep -> "sleep"
+
     
+(* 
+surprisingly difficult to get this correct 
+
+*)
+
+let sim3 (name : string) (speed : int) (count : int) (delay : int) (limit : int) = 
+    let mutable dist : int = 0
+    let mutable t : int = 0
+    let mutable state : Deer = Run 
+    let mutable run : int = count 
+    let mutable sleep : int = delay 
+    while t < limit do 
+        //printfn $"state {stateP state} : time {t} : dist {dist} " 
+        match state with 
+        | Run -> if run < 2 then ( t <- t + 1 ;
+                                  dist <- dist + speed ;
+                                  run <-  count ;
+                                  state <- Sleep )
+                 else  ( 
+                         t <- t + 1 ;
+                         dist <- dist + speed ;
+                         run <- run - 1 )
+        | Sleep -> if sleep < 2 then ( 
+                                      t <- t + 1  ;                         
+                                      sleep <- delay ; 
+                                      state <- Run )
+                   else ( 
+                          t <- t + 1 ;
+                          sleep <- sleep - 1 )
+    dist
+
+
+let simIn3 limit = 
+   let mutable r = []
+   for c in in2 do 
+       match c with 
+       | (name , speed , count , delay) -> (let dist = sim3 name speed count delay limit ;
+                                           r <- (name,dist) :: r)
+   r
+
+(*
+let _ = simIn3 0 
+
+let _ = simIn3 1 
+
+let vdist lim = sim3 "vixen" 10 1 1 lim 
+
+let vmap = List.map (fun x -> vdist x ) [1 .. 10 ]
+*)
+
+let part1 = let out = simIn3 2503 
+            printf "part 1 : "
+            for o in out do 
+                printf $" {o} \n"
+
+
+
+        
     
