@@ -1,4 +1,3 @@
-
 Me would lose 0 happiness units by sitting next to Alice.
 Me would lose 0 happiness units by sitting next to Bob.
 Me would lose 0 happiness units by sitting next to Carol.
