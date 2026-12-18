@@ -90,8 +90,8 @@ e = 17
 
 Find d, using the extended Euclidean algorithm to calculate a modular inverse.
 
-```
-For RSA, we need to find the modular multiplicative inverse of \(e\) modulo \(\phi(n)\).
+
+For RSA, we need to find the modular multiplicative inverse of $e$ modulo $\phi(n)$.
 
 Given:
 $n=3233,\quad e=17$
@@ -145,6 +145,4 @@ $d=-367 \pmod{3120}$
 
 $\boxed{d=2753}$
 
-
-```
 
