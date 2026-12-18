@@ -8,6 +8,7 @@ fsi.PrintLength <- System.Int32.MaxValue
 fsi.PrintDepth <- System.Int32.MaxValue
 #endif
 
+
 // fit 25 litres for ex2 
 let ex2 : int list = 
   [20; 15; 10; 5; 5] 
