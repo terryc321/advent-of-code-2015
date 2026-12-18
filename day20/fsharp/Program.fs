@@ -1,6 +1,4 @@
-﻿
-
-(* *)
+﻿(* *)
 open System.IO
 open System.Text
 
@@ -119,41 +117,58 @@ if our puzzle input is 34_000_000 we are looking for a
 
 let puzzleInput = 34_000_000
 
-let modifiedPuzzleInput = puzzleInput / 10 
+let modifiedPuzzleInput = puzzleInput / 10
 
 
 let factors n =
-    [ for i in 1..int (sqrt (float n)) do
-        if n % i = 0 then
-            yield i
-            if i <> n / i then yield n / i ]
-    |> List.reduce ( + ) 
+    [
+        for i in 1 .. int (sqrt (float n)) do
+            if n % i = 0 then
+                yield i
+
+                if i <> n / i then
+                    yield n / i
+    ]
+    |> List.reduce (+)
     |> fun x -> x * 10
 
-let houseFast n =     [ for i in 1..int (sqrt (float n)) do
-                        if n % i = 0 then
-                            yield i
-                            if i <> n / i then yield n / i ]
-                      |> List.reduce ( + ) 
+let houseFast n =
+    [
+        for i in 1 .. int (sqrt (float n)) do
+            if n % i = 0 then
+                yield i
+
+                if i <> n / i then
+                    yield n / i
+    ]
+    |> List.reduce (+)
 
 
-let brute () : int = 
-    let mutable n = 1 
+let brute () : int =
+    let mutable n = 1
     let mutable found = false
-    while not found do 
-        if houseFast n >= modifiedPuzzleInput then (printfn $"solution found {n}" ;
-                                                  found <- true )
-        else n <- n + 1 
+
+    while not found do
+        if houseFast n >= modifiedPuzzleInput then
+            printfn $"solution found {n}"
+            found <- true
+        else
+            n <- n + 1
+
     n
 
 
-let bruteAll () : int = 
-    let mutable n = 1 
+let bruteAll () : int =
+    let mutable n = 1
     let mutable found = false
-    while not found do 
-        if houseFast n >= modifiedPuzzleInput then (printfn $"solution found {n}" ;
-                                                  n <- n + 1)
-        else n <- n + 1 
+
+    while not found do
+        if houseFast n >= modifiedPuzzleInput then
+            printfn $"solution found {n}"
+            n <- n + 1
+        else
+            n <- n + 1
+
     n
 
 
@@ -232,6 +247,3 @@ let main argv =
     house ()
     0
 *)
-
-
-
