@@ -3,19 +3,19 @@
 
 2. How RSA works
 RSA starts with two primes, then calculates:
-\[
+$
 n=pq
-\]
+$
 
 It also calculates:
-\[
+$
 \phi(n)=(p-1)(q-1)
-\]
+$
 
 Then it chooses a public exponent e and calculates a private exponent d, such that:
-\[
+$
 ed \equiv 1 \pmod{\phi(n)}
-\]
+$
 
 The public key consists principally of:
 - n — the modulus
@@ -23,13 +23,13 @@ The public key consists principally of:
 The private key contains d (and typically the original primes as well).
 
 Encryption and decryption use modular exponentiation:
-\[
+$
 c=m^e \bmod n
-\]
+$
 
-\[
+$
 m=c^d \bmod n
-\]
+$
 
 That's the mathematical heart of RSA.
 
@@ -38,9 +38,9 @@ That's the mathematical heart of RSA.
 
 what is phi ?
 
-\[
+$
 \phi(n)
-\]
+$
 
 
 # challenge 1 
@@ -94,43 +94,28 @@ Find d, using the extended Euclidean algorithm to calculate a modular inverse.
 For RSA, we need to find the modular multiplicative inverse of \(e\) modulo \(\phi(n)\).
 
 Given:
-\[
-n=3233,\quad e=17
-\]
+$n=3233,\quad e=17$
 
-First, factorise \(n\):
-\[
-3233 = 61 \times 53
-\]
+First, factorise $n$:
+$3233 = 61 \times 53$
 
 Therefore:
-\[
-\phi(n)=(61-1)(53-1)=60\times52=3120
-\]
+$$\phi(n)=(61-1)(53-1)=60\times52=3120$$
 
-We need to find \(d\) such that:
-\[
-17d \equiv 1 \pmod{3120}
-\]
+We need to find $d$ such that:
+$17d \equiv 1 \pmod{3120}$
 
 This is where the Extended Euclidean Algorithm comes in.
 1. The Euclidean algorithm
 First, repeatedly divide, keeping the remainders:
-\[
-3120 = 17 \times 183 + 9
-\]
 
-\[
-17 = 9 \times 1 + 8
-\]
+$3120 = 17 \times 183 + 9 $
 
-\[
-9 = 8 \times 1 + 1
-\]
+$17 = 9 \times 1 + 8$
 
-\[
-8 = 1 \times 8 + 0
-\]
+$9 = 8 \times 1 + 1$
+
+$8 = 1 \times 8 + 0$
 
 The GCD is 1, so an inverse exists.
 
@@ -139,42 +124,26 @@ The GCD is 1, so an inverse exists.
 Now work backwards, expressing 1 in terms of 3120 and 17.
 
 Starting with:
-\[
-1 = 9 - 8
-\]
+$1 = 9 - 8$
 
-Substitute \(8 = 17 - 9\):
-\[
-1 = 9 - (17-9)
-\]
+Substitute $8 = 17 - 9\$
+$1 = 9 - (17-9)$
 
-\[
-1 = 2(9)-17
-\]
+$1 = 2(9)-17$
 
 Substitute \(9 = 3120 - 183(17)\):
-\[
-1 = 2(3120-183(17))-17
-\]
+$1 = 2(3120-183(17))-17$
 
 Rearrange:
-\[
-1 = 2(3120)-367(17)
-\]
+$1 = 2(3120)-367(17)$
 
 Therefore:
-\[
--367(17) \equiv 1 \pmod{3120}
-\]
+$-367(17) \equiv 1 \pmod{3120}$
 
 So:
-\[
-d=-367 \pmod{3120}
-\]
+$d=-367 \pmod{3120}$
 
-\[
-\boxed{d=2753}
-\]
+$\boxed{d=2753}$
 
 
 ```
