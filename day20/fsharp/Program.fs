@@ -85,11 +85,96 @@ let brute () : int =
 // time a brute force search using sequential
 // this should be an easily parallelizable search surely
 
+
+(* totally no no no no no no no no 
+every prime house number will get 1 and itself p as presents 
+  10 * (1 + p)
+ 
+  so 3 will get 40
+  so 5 will get 60
+  so 7 will get 80 
+  so 13 will get 140 
+
+
+House 1 got 10 presents.
+House 2 got 30 presents.
+House 3 got 40 presents.
+House 4 got 70 presents.
+House 5 got 60 presents.
+House 6 got 120 presents.
+House 7 got 80 presents.
+House 8 got 150 presents.
+House 9 got 130 presents.
+
+lets look at house 6 , it has factors 1 2 3 6 so 10 * ( 1 + 2 + 3 + 6 )   or 120 
+
+if our puzzle input is 34_000_000 we are looking for a 
+ number with factors that total to 3_400_00
+
+ primality some combination of 2 , 3 
+
+
+*)
+
+
 let puzzleInput = 34_000_000
+
+let modifiedPuzzleInput = puzzleInput / 10 
+
+
+let factors n =
+    [ for i in 1..int (sqrt (float n)) do
+        if n % i = 0 then
+            yield i
+            if i <> n / i then yield n / i ]
+    |> List.reduce ( + ) 
+    |> fun x -> x * 10
+
+let houseFast n =     [ for i in 1..int (sqrt (float n)) do
+                        if n % i = 0 then
+                            yield i
+                            if i <> n / i then yield n / i ]
+                      |> List.reduce ( + ) 
+
+
+let brute () : int = 
+    let mutable n = 1 
+    let mutable found = false
+    while not found do 
+        if houseFast n >= modifiedPuzzleInput then (printfn $"solution found {n}" ;
+                                                  found <- true )
+        else n <- n + 1 
+    n
+
+
+let bruteAll () : int = 
+    let mutable n = 1 
+    let mutable found = false
+    while not found do 
+        if houseFast n >= modifiedPuzzleInput then (printfn $"solution found {n}" ;
+                                                  n <- n + 1)
+        else n <- n + 1 
+    n
+
+
+
+(*
+even in just the f# fsi interactive interpreter , finds the answer in under a second
+
+> brute () 
+solution found 786240
+Real: 00:00:01.496, CPU: 00:00:01.553, GC gen0: 7, gen1: 1, gen2: 0
+val it: int = 786240
+
+*)
+
+
+
+(*
 
 exception HouseFoundException of int
 
-(* totally no no no no no no no no *)
+
 
 let test (n2:int) (n : int) : int = 
   // start = 1 step = 1 implied  stop = n 
@@ -146,5 +231,7 @@ let house () : int =
 let main argv =
     house ()
     0
+*)
+
 
 
