@@ -1,0 +1,26 @@
+this is foo2 file contents ! this is really inappropriate asynchronous behaviourIn this variant of writeToAsync, rather than starting the task block
+immediately, we only do it part way through the function. Code
+outside of the task block is executed immediately in the foreground.
+Unlike async/await, you can see exactly where background work
+starts and stops. If you run this code, you’ll see something like the
+followingIn this variant of writeToAsync, rather than starting the task block
+immediately, we only do it part way through the function. Code
+outside of the task block is executed immediately in the foreground.
+Unlike async/await, you can see exactly where background work
+starts and stops. If you run this code, you’ll see something like the
+followingIn this variant of writeToAsync, rather than starting the task block
+                                   immediately, we only do it part way through the function. Code
+                                   outside of the task block is executed immediately in the foreground.
+                                   Unlike async/await, you can see exactly where background work
+                                   starts and stops. If you run this code, you’ll see something like the
+                                   followingIn this variant of writeToAsync, rather than starting the task block
+                                   immediately, we only do it part way through the function. Code
+                                   outside of the task block is executed immediately in the foreground.
+                                   Unlike async/await, you can see exactly where background work
+                                   starts and stops. If you run this code, you’ll see something like the
+                                   followingIn this variant of writeToAsync, rather than starting the task block
+                                   immediately, we only do it part way through the function. Code
+                                   outside of the task block is executed immediately in the foreground.
+                                   Unlike async/await, you can see exactly where background work
+                                   starts and stops. If you run this code, you’ll see something like the
+                                   following

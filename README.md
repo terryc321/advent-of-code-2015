@@ -13,9 +13,10 @@ we need to get some experience using asynchronous programming in fsharp
 
 open System.IO
 open System.Threading.Tasks
-File.WriteAllText("foo.txt", "Hello, world") ❶
-let text : string = File.ReadAllText "foo.txt" ❷
+File.WriteAllText("foo.txt", "Hello, world")
+let text : string = File.ReadAllText "foo.txt"
 let textAsync : Task<string> = File.ReadAllTextAsync "foo.txt"
+
 ```
 
 
