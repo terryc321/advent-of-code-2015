@@ -29,7 +29,7 @@ let isPrime (n: BigInteger) =
     Number.IsPrime(&value)
 
 let factors (n : bigint) =
-    printfn $"factorising {n}\n"
+    printfn $"factorising {n} : check its not prime ? {isPrime n}\n"
     let rec find (n : bigint) (divisor : bigint) =
         if n <= 1I then
             []
@@ -46,6 +46,7 @@ let challenge1 () = factors ( rsa100 )
 
 let _ = challenge1 () |> ignore 
 
+(* utterly hopeless job since *)
 
 (*
 // 53 and 61 
