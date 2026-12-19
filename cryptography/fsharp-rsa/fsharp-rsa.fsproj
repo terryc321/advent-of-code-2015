@@ -4,10 +4,15 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>fsharp_rsa</RootNamespace>
+    <OptimizationPreference>Speed</OptimizationPreference>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Open.Numeric.Primes" Version="4.0.4" />
   </ItemGroup>
 
 </Project>

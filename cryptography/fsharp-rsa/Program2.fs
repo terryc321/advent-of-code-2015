@@ -19,13 +19,50 @@ let factors (n : bigint) =
             [ n ]
         else
             find n (divisor + 1I)
-
     find n 2I
 
 let challenge1 = factors ( bigint.Parse "3233")
 // 53 and 61 
 // ---------------------------------------------------
 
+let rec extendedGcd (a : bigint) (b : bigint) : bigint * bigint * bigint =
+    if b = 0I then
+        (a, 1I, 0I)
+    else
+        let (g, x1, y1) = extendedGcd b (a % b)
+        let x = y1
+        let y = x1 - (a / b) * y1
+        (g, x, y)
+
+
+let (g, x, y) = extendedGcd 3120I 17I
+
+// how do i print a bigint?
+printfn $"gcd = {g}"
+printfn $"x = {x}"
+printfn $"y = {y}"
+
+let modInverse (e : bigint) (m : bigint) =
+    let (g, _, x) = extendedGcd m e
+    if g <> 1I then
+        failwith "Modular inverse does not exist"
+    else
+        ((x % m) + m) % m
+
+let d : bigint = modInverse 17I 3120I
+
+printfn $"Private exponent d = {d}" 
+
+// little inline unit test
+let expect condition =
+    if not condition then
+        failwith "Expectation failed"
+
+expect ((17I * d) % 3120I = 1I)
+
+//expect false
+let rsa100 = bigint.Parse "1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139" 
+// attempt to factorise this large number
 
 
 (*
